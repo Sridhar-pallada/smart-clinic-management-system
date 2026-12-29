@@ -1,0 +1,1 @@
+Frontend API integration scripts will be added with the dashboard workflows. The current HTML pages are responsive portal shells.

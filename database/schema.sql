@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS smart_clinic;
+USE smart_clinic;
+CREATE TABLE IF NOT EXISTS admins (id BIGINT PRIMARY KEY AUTO_INCREMENT, full_name VARCHAR(120) NOT NULL, email VARCHAR(180) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL);
+CREATE TABLE IF NOT EXISTS doctors (id BIGINT PRIMARY KEY AUTO_INCREMENT, full_name VARCHAR(120) NOT NULL, email VARCHAR(180) NOT NULL UNIQUE, specialty VARCHAR(120) NOT NULL, phone VARCHAR(25) NOT NULL, qualification VARCHAR(160), available_times VARCHAR(2000), active BOOLEAN NOT NULL DEFAULT TRUE);
+CREATE TABLE IF NOT EXISTS patients (id BIGINT PRIMARY KEY AUTO_INCREMENT, full_name VARCHAR(120) NOT NULL, email VARCHAR(180) NOT NULL UNIQUE, phone VARCHAR(25) NOT NULL UNIQUE, age INT, gender VARCHAR(30));
+CREATE TABLE IF NOT EXISTS appointments (id BIGINT PRIMARY KEY AUTO_INCREMENT, doctor_id BIGINT NOT NULL, patient_id BIGINT NOT NULL, appointment_time DATETIME NOT NULL, status VARCHAR(30) NOT NULL DEFAULT 'BOOKED', reason VARCHAR(1000), CONSTRAINT fk_appointment_doctor FOREIGN KEY(doctor_id) REFERENCES doctors(id), CONSTRAINT fk_appointment_patient FOREIGN KEY(patient_id) REFERENCES patients(id), UNIQUE KEY uq_doctor_time(doctor_id,appointment_time));
+CREATE TABLE IF NOT EXISTS prescriptions (id BIGINT PRIMARY KEY AUTO_INCREMENT, appointment_id BIGINT NOT NULL, medicines TEXT NOT NULL, instructions TEXT, created_at DATETIME, CONSTRAINT fk_prescription_appointment FOREIGN KEY(appointment_id) REFERENCES appointments(id));
